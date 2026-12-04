@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.tanbopiao/knowledge-retriever -->
 # knowledge-retriever 检索知识算子包
 
 检索知识算子包：把六篇检索知识线白皮书的算子可迁移部分收编为纯标准库单文件。

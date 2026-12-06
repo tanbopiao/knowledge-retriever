@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "knowledge-retriever"
-version = "0.1.0"
-description = "检索知识算子包：全文检索/九大元类/图谱多跳/双通道装配/缺口登记，纯标准库单文件 | Knowledge retrieval operator pack (pure stdlib, single file)"
+version = "0.2.0"
+description = "检索知识算子包＋RAG 检索失效治理算子包：全文检索/图谱多跳/双通道装配/词典扩展/引用护栏/降级监控，纯标准库 | Knowledge retrieval & RAG governance operator pack (pure stdlib)"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "Apache-2.0" }
 authors = [{ name = "tanbopiao" }]
-keywords = ["knowledge", "retrieval", "knowledge-graph", "rag", "agent"]
+keywords = ["knowledge", "retrieval", "knowledge-graph", "rag", "agent", "governance", "citation"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: Apache Software License",
@@ -23,6 +23,7 @@ Repository = "https://github.com/tanbopiao/knowledge-retriever"
 
 [project.scripts]
 knowledge-retriever = "knowledge_retriever:main"
+rag-governance = "rag_governance:main"
 
 [tool.setuptools]
-py-modules = ["knowledge_retriever"]
+py-modules = ["knowledge_retriever", "rag_governance"]

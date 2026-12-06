@@ -21,9 +21,9 @@ Knowledge retrieval operator pack — pure stdlib, single file.
 pip install knowledge-retriever
 ```
 
-零第三方依赖，纯标准库单文件（`knowledge_retriever.py`，约 520 行）。
+零第三方依赖，纯标准库双模块（`knowledge_retriever.py` 约 520 行＋`rag_governance.py` 约 420 行）。
 
-## 12 项第一圈算子
+## 12 项第一圈算子（knowledge_retriever）
 
 | # | 算子 | 说明 |
 |---|------|------|
@@ -40,7 +40,7 @@ pip install knowledge-retriever
 | 11 | 平移复用铁律 | 同 sha 锚定，禁止复制改造（AXIOM-REUSE-NO-REDO-001） |
 | 12 | 注册四步校验 | metadata → index → graph → lock，缺一不落账 |
 
-## 用法
+## 用法（knowledge_retriever CLI）
 
 ```bash
 knowledge-retriever add truth.demo.001 "结论：纯标准库路线可行" 决策 kernel.demo --tags 检索,标准库
@@ -58,7 +58,39 @@ knowledge-retriever register truth.demo.004 "注册四步全通验证" 协议 ke
 knowledge-retriever selftest
 ```
 
+## 9 项第一圈算子（rag_governance，0.2.0 新增）
+
+收编自体系自有白皮书《RAG 垂直领域检索失效 · 全链路适配治理白皮书》V1.0（[官方页](https://www.huodouai.com/whitepaper/rag-whitepaper.html)）。
+
+```bash
+rag-governance selftest   # 内置 22 例
+rag-governance version
+```
+
+| # | 算子 | 说明 |
+|---|------|------|
+| 1 | DomainLexicon | 行业词典：同义/缩写归一＋专名最大匹配保护 |
+| 2 | rrf_fuse | RRF 倒数排名融合（Dense 路留接口占位） |
+| 3 | BM25Index | Sparse 召回：倒排＋BM25 规则版（k1=1.5, b=0.75） |
+| 4 | entity_hard_filter | 实体硬过滤：核心实体不命中即丢弃 |
+| 5 | soft_rerank | 规则版软重排：实体命中×0.6＋置信×0.4 |
+| 6 | DisambiguationStore | 领域消歧库：缺标签返回 None 不猜 |
+| 7 | CitationGuard | 引用护栏：无引用＝「无引用_禁输出」；术语比对规则版 |
+| 8 | GovernanceMonitor＋DegradationGate | 三指标监控＋降级状态机（normal→degraded→strict） |
+| 9 | PROFILES / select_profile | 三档选型器 fast/standard/deep，未知档报错 |
+
 Python API：
+
+```python
+from rag_governance import DomainLexicon, CitationGuard, select_profile
+lex = DomainLexicon({"知识图谱": ["KG"]})
+lex.normalize("KG")            # -> 知识图谱
+guard = CitationGuard()
+guard.validate("结论 [src: d1]", ["d1"])   # -> {"ok": True, ...}
+select_profile("standard")
+```
+
+## Python API（knowledge_retriever）
 
 ```python
 from knowledge_retriever import KnowledgeRetriever
@@ -72,6 +104,7 @@ kr.graph_query("stats")
 ## 诚实边界
 
 - 规则版检索/意图分类非模型级；语义检索为接口占位（预留向量检索对接面）。
+- rag_governance 同为规则版：词典扩展/消歧/术语比对非模型级语义能力；Dense 向量召回与 Cross-Encoder 精排仅留接口占位（第二圈），不伪造召回质量。
 - 图谱为 SQLite 规则版，非 DuckDB 原版；DuckDB 可作可选依赖另配。
 - Web 服务线（Octop 前端、nginx 反代、统一查询网关）不在包内。
 - 落盘位置：`~/.knowledge_retriever/`（可用环境变量 `KNOWLEDGE_RETRIEVER_HOME` 覆盖）。
@@ -80,7 +113,8 @@ kr.graph_query("stats")
 
 ```bash
 knowledge-retriever selftest   # 内置 22 例
-python tests/test_knowledge_retriever.py  # 单测 20 例
+rag-governance selftest        # 内置 22 例（0.2.0 新增）
+python -m unittest discover tests  # 单测 42 例（20＋22）
 ```
 
 ## 许可

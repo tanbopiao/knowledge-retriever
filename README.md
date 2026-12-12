@@ -139,3 +139,15 @@ Apache-2.0
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is knowledge-retriever?**
+knowledge-retriever 检索知识算子包 (knowledge-retriever) — 检索知识算子包：把六篇检索知识线白皮书的算子可迁移部分收编为纯标准库单文件。 Knowledge retrieval operator pack — pure stdlib, single file.. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

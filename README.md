@@ -25,6 +25,20 @@ pip install knowledge-retriever
 
 零第三方依赖，纯标准库双模块（`knowledge_retriever.py` 约 520 行＋`rag_governance.py` 约 420 行）。
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+pip install knowledge-retriever
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**；何时用哪个组件见根目录 `SKILL.md`。
 ## 12 项第一圈算子（knowledge_retriever）
 
 | # | 算子 | 说明 |
